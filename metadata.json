@@ -1,0 +1,6 @@
+{
+  "name": "WiFiWatch — Local Network Device Monitor",
+  "description": "A cybersecurity dark-mode local network device monitor with welcome portal, live device discovery, unknown device alerts, speed diagnostics, scan history, and profile views.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

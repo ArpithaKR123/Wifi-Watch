@@ -1,0 +1,364 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated operator profile for WiFiWatch.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Operator display name.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified account email address (PII).",
+          "maxLength": 254
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional profile avatar URL.",
+          "maxLength": 512
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "UserNetworkConfig": {
+      "title": "UserNetworkConfig",
+      "description": "Saved authorized Wi-Fi SSID, CIDR subnet, alert preferences, and trusted MAC allowlist for a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner UID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "networkName": {
+          "type": "string",
+          "description": "Authorized local Wi-Fi SSID.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "subnet": {
+          "type": "string",
+          "description": "Authorized IPv4 CIDR subnet.",
+          "minLength": 7,
+          "maxLength": 32,
+          "pattern": "^[0-9./]+$"
+        },
+        "autoScanEnabled": {
+          "type": "boolean",
+          "description": "Whether periodic background scanning is enabled."
+        },
+        "scanIntervalSec": {
+          "type": "integer",
+          "description": "Scan interval in seconds."
+        },
+        "alertPopupEnabled": {
+          "type": "boolean",
+          "description": "Show modal alert when an unknown MAC joins."
+        },
+        "trustedMacs": {
+          "type": "array",
+          "description": "Bounded list of trusted MAC addresses (max 50)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "networkName",
+        "subnet",
+        "autoScanEnabled",
+        "scanIntervalSec",
+        "alertPopupEnabled",
+        "trustedMacs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserDeviceRecord": {
+      "title": "UserDeviceRecord",
+      "description": "Discovered or registered network device stored per user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner UID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Device hostname or label.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "ip": {
+          "type": "string",
+          "description": "IPv4 or IPv6 address.",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "mac": {
+          "type": "string",
+          "description": "Hardware MAC address or host identifier.",
+          "minLength": 2,
+          "maxLength": 32
+        },
+        "vendor": {
+          "type": "string",
+          "description": "Resolved hardware vendor or interface provider.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "osHardware": {
+          "type": "string",
+          "description": "OS, browser, or interface hardware details.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "type": {
+          "type": "string",
+          "enum": ["Router", "Laptop", "Phone", "Smart TV", "Unknown"],
+          "description": "Device category."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Online", "Offline", "New"],
+          "description": "Current connection state."
+        },
+        "lastSeen": {
+          "type": "string",
+          "description": "Last seen timestamp or relative label.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "latencyMs": {
+          "type": "number",
+          "description": "Measured round-trip latency in ms."
+        },
+        "source": {
+          "type": "string",
+          "enum": ["live-probe", "arp-table", "manual"],
+          "description": "Discovery origin."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "ip",
+        "mac",
+        "vendor",
+        "osHardware",
+        "type",
+        "status",
+        "lastSeen",
+        "source",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserScanRecord": {
+      "title": "UserScanRecord",
+      "description": "Summary record of a completed local network scan.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner UID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "timestampLabel": {
+          "type": "string",
+          "description": "Display timestamp label for the scan.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "networkName": {
+          "type": "string",
+          "description": "SSID scanned.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "subnet": {
+          "type": "string",
+          "description": "CIDR subnet scanned.",
+          "minLength": 7,
+          "maxLength": 32,
+          "pattern": "^[0-9./]+$"
+        },
+        "durationSec": {
+          "type": "number",
+          "description": "Scan duration in seconds."
+        },
+        "totalFound": {
+          "type": "integer",
+          "description": "Total discovered devices."
+        },
+        "onlineCount": {
+          "type": "integer",
+          "description": "Online device count."
+        },
+        "newDevicesCount": {
+          "type": "integer",
+          "description": "Newly detected unknown devices."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Completed", "Alert Triggered"],
+          "description": "Scan outcome status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "timestampLabel",
+        "networkName",
+        "subnet",
+        "durationSec",
+        "totalFound",
+        "onlineCount",
+        "newDevicesCount",
+        "status",
+        "createdAt"
+      ]
+    },
+    "UserSpeedTestRecord": {
+      "title": "UserSpeedTestRecord",
+      "description": "Real measured HTTP speed and latency test run saved per user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner UID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "timestampLabel": {
+          "type": "string",
+          "description": "Formatted run timestamp.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "server": {
+          "type": "string",
+          "description": "Endpoint or host measured against.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "downloadMbps": {
+          "type": "number",
+          "description": "Measured download throughput in Mbps."
+        },
+        "uploadMbps": {
+          "type": "number",
+          "description": "Measured upload throughput in Mbps."
+        },
+        "pingMs": {
+          "type": "number",
+          "description": "Measured average latency in milliseconds."
+        },
+        "jitterMs": {
+          "type": "number",
+          "description": "Measured latency variation in milliseconds."
+        },
+        "quality": {
+          "type": "string",
+          "enum": ["Optimal", "Moderate"],
+          "description": "Derived link quality label."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "timestampLabel",
+        "server",
+        "downloadMbps",
+        "uploadMbps",
+        "pingMs",
+        "jitterMs",
+        "quality",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private operator profile isolated strictly to the owning user."
+    },
+    "/users/{userId}/config/{configId}": {
+      "schema": {
+        "$ref": "#/entities/UserNetworkConfig"
+      },
+      "description": "Per-user authorized Wi-Fi network configuration and trusted MAC allowlist."
+    },
+    "/users/{userId}/devices/{deviceId}": {
+      "schema": {
+        "$ref": "#/entities/UserDeviceRecord"
+      },
+      "description": "Per-user discovered or registered network devices."
+    },
+    "/users/{userId}/scans/{scanId}": {
+      "schema": {
+        "$ref": "#/entities/UserScanRecord"
+      },
+      "description": "Per-user local network scan history log."
+    },
+    "/users/{userId}/speedTests/{testId}": {
+      "schema": {
+        "$ref": "#/entities/UserSpeedTestRecord"
+      },
+      "description": "Per-user real HTTP throughput and latency speed test history."
+    }
+  }
+}

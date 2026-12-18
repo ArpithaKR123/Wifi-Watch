@@ -1,0 +1,423 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable Hardened Primitives
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Validation Blueprint: UserProfile
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'photoURL', 'createdAt', 'updatedAt'])
+        && data.uid is string
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 100
+        && data.email is string
+        && data.email.size() >= 3
+        && data.email.size() <= 254
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 512))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: UserNetworkConfig
+    function isValidNetworkConfig(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'networkName',
+          'subnet',
+          'autoScanEnabled',
+          'scanIntervalSec',
+          'alertPopupEnabled',
+          'trustedMacs',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'networkName',
+          'subnet',
+          'autoScanEnabled',
+          'scanIntervalSec',
+          'alertPopupEnabled',
+          'trustedMacs',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.networkName is string
+        && data.networkName.size() >= 1
+        && data.networkName.size() <= 64
+        && data.subnet is string
+        && data.subnet.size() >= 7
+        && data.subnet.size() <= 32
+        && data.subnet.matches('^[0-9./]+$')
+        && data.autoScanEnabled is bool
+        && data.scanIntervalSec is int
+        && data.scanIntervalSec >= 15
+        && data.scanIntervalSec <= 3600
+        && data.alertPopupEnabled is bool
+        && data.trustedMacs is list
+        && data.trustedMacs.size() <= 50
+        && (data.trustedMacs.size() == 0 || (data.trustedMacs[0] is string && data.trustedMacs[0].size() <= 32))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: UserDeviceRecord
+    function isValidDeviceRecord(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'name',
+          'ip',
+          'mac',
+          'vendor',
+          'osHardware',
+          'type',
+          'status',
+          'lastSeen',
+          'source',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'name',
+          'ip',
+          'mac',
+          'vendor',
+          'osHardware',
+          'type',
+          'status',
+          'lastSeen',
+          'latencyMs',
+          'source',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 80
+        && data.ip is string
+        && data.ip.size() >= 2
+        && data.ip.size() <= 64
+        && data.mac is string
+        && data.mac.size() >= 2
+        && data.mac.size() <= 32
+        && data.vendor is string
+        && data.vendor.size() >= 1
+        && data.vendor.size() <= 80
+        && data.osHardware is string
+        && data.osHardware.size() >= 1
+        && data.osHardware.size() <= 120
+        && data.type in ['Router', 'Laptop', 'Phone', 'Smart TV', 'Unknown']
+        && data.status in ['Online', 'Offline', 'New']
+        && data.lastSeen is string
+        && data.lastSeen.size() >= 1
+        && data.lastSeen.size() <= 64
+        && (!('latencyMs' in data) || (data.latencyMs is number && data.latencyMs >= 0 && data.latencyMs <= 10000))
+        && data.source in ['live-probe', 'arp-table', 'manual']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: UserScanRecord
+    function isValidScanRecord(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'timestampLabel',
+          'networkName',
+          'subnet',
+          'durationSec',
+          'totalFound',
+          'onlineCount',
+          'newDevicesCount',
+          'status',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'timestampLabel',
+          'networkName',
+          'subnet',
+          'durationSec',
+          'totalFound',
+          'onlineCount',
+          'newDevicesCount',
+          'status',
+          'createdAt'
+        ])
+        && data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.timestampLabel is string
+        && data.timestampLabel.size() >= 1
+        && data.timestampLabel.size() <= 64
+        && data.networkName is string
+        && data.networkName.size() >= 1
+        && data.networkName.size() <= 64
+        && data.subnet is string
+        && data.subnet.size() >= 7
+        && data.subnet.size() <= 32
+        && data.subnet.matches('^[0-9./]+$')
+        && data.durationSec is number
+        && data.durationSec >= 0
+        && data.durationSec <= 600
+        && data.totalFound is int
+        && data.totalFound >= 0
+        && data.totalFound <= 1024
+        && data.onlineCount is int
+        && data.onlineCount >= 0
+        && data.onlineCount <= 1024
+        && data.newDevicesCount is int
+        && data.newDevicesCount >= 0
+        && data.newDevicesCount <= 1024
+        && data.status in ['Completed', 'Alert Triggered']
+        && data.createdAt is timestamp;
+    }
+
+    // Validation Blueprint: UserSpeedTestRecord
+    function isValidSpeedTestRecord(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'timestampLabel',
+          'server',
+          'downloadMbps',
+          'uploadMbps',
+          'pingMs',
+          'jitterMs',
+          'quality',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'timestampLabel',
+          'server',
+          'downloadMbps',
+          'uploadMbps',
+          'pingMs',
+          'jitterMs',
+          'quality',
+          'createdAt'
+        ])
+        && data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.timestampLabel is string
+        && data.timestampLabel.size() >= 1
+        && data.timestampLabel.size() <= 64
+        && data.server is string
+        && data.server.size() >= 1
+        && data.server.size() <= 100
+        && data.downloadMbps is number
+        && data.downloadMbps >= 0
+        && data.downloadMbps <= 100000
+        && data.uploadMbps is number
+        && data.uploadMbps >= 0
+        && data.uploadMbps <= 100000
+        && data.pingMs is number
+        && data.pingMs >= 0
+        && data.pingMs <= 10000
+        && data.jitterMs is number
+        && data.jitterMs >= 0
+        && data.jitterMs <= 10000
+        && data.quality in ['Optimal', 'Moderate']
+        && data.createdAt is timestamp;
+    }
+
+    match /users/{userId} {
+      // PII isolated strictly to owner; listing all users is forbidden
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId)
+        && isVerifiedUser()
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isVerifiedUser()
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'photoURL', 'updatedAt']);
+
+      allow delete: if false;
+
+      match /config/{configId} {
+        allow get: if isValidId(userId)
+          && isValidId(configId)
+          && isOwner(userId)
+          && (resource == null || resource.data.ownerId == request.auth.uid);
+        allow list: if isValidId(userId)
+          && isOwner(userId)
+          && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(configId)
+          && configId == 'network'
+          && isVerifiedUser()
+          && isOwner(userId)
+          && isValidNetworkConfig(incoming())
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+
+        allow update: if isValidId(userId)
+          && isValidId(configId)
+          && configId == 'network'
+          && isVerifiedUser()
+          && isOwner(userId)
+          && isValidNetworkConfig(incoming())
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'networkName',
+            'subnet',
+            'autoScanEnabled',
+            'scanIntervalSec',
+            'alertPopupEnabled',
+            'trustedMacs',
+            'updatedAt'
+          ]);
+
+        allow delete: if false;
+      }
+
+      match /devices/{deviceId} {
+        allow get: if isValidId(userId)
+          && isValidId(deviceId)
+          && isOwner(userId)
+          && (resource == null || resource.data.ownerId == request.auth.uid);
+        allow list: if isValidId(userId)
+          && isOwner(userId)
+          && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(deviceId)
+          && isVerifiedUser()
+          && isOwner(userId)
+          && isValidDeviceRecord(incoming())
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+
+        allow update: if isValidId(userId)
+          && isValidId(deviceId)
+          && isVerifiedUser()
+          && isOwner(userId)
+          && isValidDeviceRecord(incoming())
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'name',
+            'ip',
+            'mac',
+            'vendor',
+            'osHardware',
+            'type',
+            'status',
+            'lastSeen',
+            'latencyMs',
+            'source',
+            'updatedAt'
+          ]);
+
+        allow delete: if isValidId(userId)
+          && isValidId(deviceId)
+          && isOwner(userId)
+          && resource.data.ownerId == request.auth.uid;
+      }
+
+      match /scans/{scanId} {
+        allow get: if isValidId(userId)
+          && isValidId(scanId)
+          && isOwner(userId)
+          && (resource == null || resource.data.ownerId == request.auth.uid);
+        allow list: if isValidId(userId)
+          && isOwner(userId)
+          && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(scanId)
+          && isVerifiedUser()
+          && isOwner(userId)
+          && isValidScanRecord(incoming())
+          && incoming().createdAt == request.time;
+
+        allow update: if false;
+
+        allow delete: if isValidId(userId)
+          && isValidId(scanId)
+          && isOwner(userId)
+          && resource.data.ownerId == request.auth.uid;
+      }
+
+      match /speedTests/{testId} {
+        allow get: if isValidId(userId)
+          && isValidId(testId)
+          && isOwner(userId)
+          && (resource == null || resource.data.ownerId == request.auth.uid);
+        allow list: if isValidId(userId)
+          && isOwner(userId)
+          && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(testId)
+          && isVerifiedUser()
+          && isOwner(userId)
+          && isValidSpeedTestRecord(incoming())
+          && incoming().createdAt == request.time;
+
+        allow update: if false;
+
+        allow delete: if isValidId(userId)
+          && isValidId(testId)
+          && isOwner(userId)
+          && resource.data.ownerId == request.auth.uid;
+      }
+    }
+  }
+}

@@ -1,0 +1,977 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WiFiWatch — User Profile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#32D6FF',
+        'on-primary': '#0B1220',
+        'primary-container': '#003642',
+        'on-primary-container': '#B4EBFF',
+        'surface': '#0B1220',
+        'on-surface': '#F4F7FB',
+        'surface-sidebar': '#111A2E',
+        'on-surface-sidebar': '#F4F7FB',
+        'surface-card': '#17233B',
+        'on-surface-card': '#F4F7FB',
+        'surface-elevated': '#1E2D4A',
+        'on-surface-elevated': '#F4F7FB',
+        'text-secondary': '#98A7BD',
+        'border-subtle': '#263656',
+        'success': '#35D07F',
+        'on-success': '#0B1220',
+        'success-container': '#103229',
+        'on-success-container': '#35D07F',
+        'warning': '#F7B84B',
+        'on-warning': '#0B1220',
+        'warning-container': '#332818',
+        'on-warning-container': '#F7B84B',
+        'danger': '#FF5C70',
+        'on-danger': '#0B1220',
+        'danger-container': '#351A28',
+        'on-danger-container': '#FF5C70',
+        'info-container': '#0F3147',
+        'on-info-container': '#32D6FF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '24px',
+        'sidebar-w': '240px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-surface relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJzzxh1-3DqJFT9TctXwto0wrFCt4mwou5kwL8g7LaKloVehVsJbgu2b7oJv7fj2A19k-9zPT_-3GbPXm0-lKt7x4D3sa1-IQtzTyGf2uwzhnlolLt6bvRUKxw4xox5kwBLKfOY4HU0_L5Tb_0k4qLH20EPImcM5QH0aWCbu6oTFD9KRZz8DDWyk07DCN5tpc2_NYlV9yJA1xPF2CQQWXpmA8TMrRj5OMG-Dbqr3fEHjClD-K8TesEIQ" alt aria-hidden="true" class="fixed inset-0 w-full h-full object-cover opacity-30 pointer-events-none z-0">
+    <canvas id="bg-blue-lights" aria-hidden="true" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+    <canvas id="cursor-light-trail" aria-hidden="true" class="fixed inset-0 w-full h-full pointer-events-none z-40"></canvas>
+
+    <!-- Left Sidebar (Shell Parity) -->
+    <aside class="relative z-10 w-full lg:w-sidebar-w shrink-0 bg-black border-b lg:border-b-0 lg:border-r border-border-subtle flex flex-col justify-between p-gutter-lg min-h-0 lg:min-h-[1024px]" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- WiFiWatch Brand -->
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded bg-info-container text-on-info-container border border-border-subtle flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">shield_with_heart</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-on-surface-sidebar leading-tight" data-design-text-token="headline-md">WiFiWatch</span>
+            <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Local Network Monitor</span>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav aria-label="Primary Navigation" class="flex flex-row lg:flex-col gap-gutter-xs overflow-x-auto">
+          <a href="../network-dashboard/NetworkDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-text-secondary hover:bg-surface-card hover:text-on-surface font-label text-label-lg text-left transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+
+          <a href="../network-dashboard/NetworkDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-text-secondary hover:bg-surface-card hover:text-on-surface font-label text-label-lg text-left transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">devices</span>
+            <span data-design-text-token="label-lg">Devices</span>
+          </a>
+
+          <a href="../network-dashboard/NetworkDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-text-secondary hover:bg-surface-card hover:text-on-surface font-label text-label-lg text-left transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg">Scan History</span>
+          </a>
+
+          <a href="./UserProfile.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-info-container text-on-info-container font-label text-label-lg text-left transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg">Profile</span>
+          </a>
+
+          <a href="../network-dashboard/NetworkDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-text-secondary hover:bg-surface-card hover:text-on-surface font-label text-label-lg text-left transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Animated Cyber Panther Sidebar Visual -->
+      <div class="hidden lg:block w-full aspect-[9/16] rounded border border-border-subtle bg-[#020308] overflow-hidden my-gutter-md">
+        <canvas id="sidebar-panther" width="540" height="960" class="w-full h-full block" aria-hidden="true"></canvas>
+      </div>
+
+      <!-- Bottom Authorized Notice -->
+      <div class="hidden lg:flex flex-col gap-gutter-sm pt-gutter-lg border-t border-border-subtle">
+        <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-card border border-border-subtle">
+          <span class="material-symbols-outlined text-headline-md text-primary shrink-0" aria-hidden="true">verified_user</span>
+          <span class="font-label text-label-sm text-on-surface-card" data-design-text-token="label-sm">Authorized Network Only</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0 justify-between relative z-10">
+      <main class="flex-1 p-page-margin max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- Top Header (Shell Parity) -->
+        <header class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">User Profile</h1>
+            <p class="font-body text-body-md text-text-secondary text-pretty" data-design-text-token="body-md">
+              Account details and registered personal devices on your authorized network.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm bg-surface-card border border-border-subtle rounded px-gutter-md py-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">wifi</span>
+              <span class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">CampusLab-5G</span>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm">Connected</span>
+              </span>
+            </div>
+
+            <a href="../network-dashboard/NetworkDashboard.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">refresh</span>
+              <span data-design-text-token="label-lg">Scan Network</span>
+            </a>
+          </div>
+        </header>
+
+        <!-- User Details Card -->
+        <section aria-label="User Details" class="bg-surface-card border border-border-subtle rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md pb-gutter-lg border-b border-border-subtle">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-20 h-20 rounded-full bg-[#030b14] border-2 border-primary overflow-hidden flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(50,214,255,0.28)]">
+                <canvas id="panther-avatar" width="160" height="160" class="w-full h-full block" aria-label="Elena Rostova animated neon panther avatar"></canvas>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <h2 class="font-headline text-headline-md text-on-surface-card" data-design-text-token="headline-md">Elena Rostova</h2>
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
+                    <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+                    <span>Verified Owner</span>
+                  </span>
+                </div>
+                <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">
+                  Computer Networks Student · CS-410 Lab Group B
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <span class="px-gutter-md py-gutter-sm rounded bg-surface-sidebar border border-border-subtle font-mono text-mono-md text-text-secondary" data-design-text-token="mono-md">
+                ID: USR-2026-0418
+              </span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+            <div class="bg-surface-sidebar border border-border-subtle rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-text-secondary uppercase" data-design-text-token="label-sm">Email Address</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">elena.rostova@campuslab.edu</span>
+            </div>
+
+            <div class="bg-surface-sidebar border border-border-subtle rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-text-secondary uppercase" data-design-text-token="label-sm">Authorized Network</span>
+              <span class="font-mono text-mono-md text-primary" data-design-text-token="mono-md">CampusLab-5G (192.168.1.0/24)</span>
+            </div>
+
+            <div class="bg-surface-sidebar border border-border-subtle rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-text-secondary uppercase" data-design-text-token="label-sm">Role &amp; Access</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Device Owner · Read &amp; Trust</span>
+            </div>
+
+            <div class="bg-surface-sidebar border border-border-subtle rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-text-secondary uppercase" data-design-text-token="label-sm">Registered Devices</span>
+              <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">3 Trusted Devices</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Her Device Details Section -->
+        <section aria-label="Her Registered Devices" class="bg-surface-card border border-border-subtle rounded-md flex flex-col overflow-hidden">
+          <div class="p-gutter-lg border-b border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-on-surface-card" data-design-text-token="headline-md">Her Device Details</h2>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-sidebar text-text-secondary font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">3</span>
+            </div>
+            <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">
+              Hardware and IP/MAC assignments linked to Elena Rostova
+            </p>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border-subtle bg-surface-sidebar">
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-text-secondary uppercase">
+                    <span data-design-text-token="label-sm">Device Name</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-text-secondary uppercase">
+                    <span data-design-text-token="label-sm">OS / Hardware</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-text-secondary uppercase">
+                    <span data-design-text-token="label-sm">IP Address</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-text-secondary uppercase">
+                    <span data-design-text-token="label-sm">MAC Address</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-text-secondary uppercase">
+                    <span data-design-text-token="label-sm">Status</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-text-secondary uppercase">
+                    <span data-design-text-token="label-sm">Last Seen</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-subtle">
+                <tr class="hover:bg-surface-elevated transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="w-8 h-8 rounded bg-surface-sidebar border border-border-subtle text-primary flex items-center justify-center shrink-0" aria-hidden="true">
+                        <span class="material-symbols-outlined text-headline-md">laptop_mac</span>
+                      </span>
+                      <span class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">Lab-Workstation-01</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-text-secondary" data-design-text-token="body-md">macOS 15.1 · MacBook Pro M3</td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface-card tabular-nums" data-design-text-token="mono-md">192.168.1.14</td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-text-secondary tabular-nums" data-design-text-token="mono-md">3C:22:FB:91:04:A2</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
+                      <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+                      <span>Online</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-text-secondary tabular-nums" data-design-text-token="mono-md">Just now</td>
+                </tr>
+
+                <tr class="hover:bg-surface-elevated transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="w-8 h-8 rounded bg-surface-sidebar border border-border-subtle text-primary flex items-center justify-center shrink-0" aria-hidden="true">
+                        <span class="material-symbols-outlined text-headline-md">smartphone</span>
+                      </span>
+                      <span class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">Pixel-8-Pro-Student</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-text-secondary" data-design-text-token="body-md">Android 15 · Google Pixel 8 Pro</td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface-card tabular-nums" data-design-text-token="mono-md">192.168.1.27</td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-text-secondary tabular-nums" data-design-text-token="mono-md">DC:A6:32:7E:19:8B</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
+                      <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+                      <span>Online</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-text-secondary tabular-nums" data-design-text-token="mono-md">1 min ago</td>
+                </tr>
+
+                <tr class="hover:bg-surface-elevated transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="w-8 h-8 rounded bg-surface-sidebar border border-border-subtle text-primary flex items-center justify-center shrink-0" aria-hidden="true">
+                        <span class="material-symbols-outlined text-headline-md">laptop_mac</span>
+                      </span>
+                      <span class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">ThinkPad-T14-Ubuntu</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-text-secondary" data-design-text-token="body-md">Ubuntu 24.04 LTS · Lenovo T14</td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface-card tabular-nums" data-design-text-token="mono-md">192.168.1.63</td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-text-secondary tabular-nums" data-design-text-token="mono-md">00:1A:2B:3C:4D:5E</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-danger-container text-on-danger-container font-label text-label-sm" data-design-text-token="label-sm">
+                      <span class="w-2 h-2 rounded-full bg-danger" aria-hidden="true"></span>
+                      <span>Offline</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-text-secondary tabular-nums" data-design-text-token="mono-md">18 min ago</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Footer (Shell Parity) -->
+      <footer class="border-t border-border-subtle bg-surface-sidebar px-page-margin py-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">
+          WiFiWatch monitors only authorized local networks.
+        </p>
+        <span class="font-mono text-mono-md text-text-secondary tabular-nums" data-design-text-token="mono-md">
+          WiFiWatch v1.0.0
+        </span>
+      </footer>
+    </div>
+
+  </div>
+
+  <script data-stitch-original-script="825dc50fc5960bd9===../../uploads/image-09f3f1.png|||375cf378de42da6b===../../uploads/image-5f903a.png">
+    (function () {
+      const c = document.getElementById("cursor-light-trail");
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      const trail = [];
+
+      function resize() {
+        c.width = window.innerWidth || 1280;
+        c.height = window.innerHeight || 1024;
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      window.addEventListener("mousemove", (e) => {
+        trail.push({ x: e.clientX, y: e.clientY, life: 1.0 });
+        if (trail.length > 48) trail.shift();
+      });
+
+      function draw() {
+        ctx.clearRect(0, 0, c.width, c.height);
+
+        for (let i = trail.length - 1; i >= 0; i--) {
+          trail[i].life -= 0.024;
+          if (trail[i].life <= 0) {
+            trail.splice(i, 1);
+          }
+        }
+
+        if (trail.length > 1) {
+          ctx.save();
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          for (let i = 1; i < trail.length; i++) {
+            const p0 = trail[i - 1];
+            const p1 = trail[i];
+            const alpha = Math.max(0, p1.life * 0.72);
+            ctx.shadowColor = "#32D6FF";
+            ctx.shadowBlur = 18 * p1.life;
+            ctx.strokeStyle = `rgba(50, 214, 255, ${alpha})`;
+            ctx.lineWidth = Math.max(1, 5.5 * p1.life);
+            ctx.beginPath();
+            ctx.moveTo(p0.x, p0.y);
+            ctx.lineTo(p1.x, p1.y);
+            ctx.stroke();
+          }
+
+          const head = trail[trail.length - 1];
+          const glow = ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, 26);
+          glow.addColorStop(0, `rgba(180, 235, 255, ${0.45 * head.life})`);
+          glow.addColorStop(0.5, `rgba(50, 214, 255, ${0.22 * head.life})`);
+          glow.addColorStop(1, "rgba(50, 214, 255, 0)");
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(head.x, head.y, 26, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        requestAnimationFrame(draw);
+      }
+
+      requestAnimationFrame(draw);
+    })();
+
+    (function () {
+      const canvas = document.getElementById("panther-avatar");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+      const S = W / 640;
+      const LOOP_MS = 6000;
+
+      const img = new Image();
+      img.src = "https://lh3.googleusercontent.com/aida/ALJJyrBOxpG6_jAmB0XKDe_VHKYeTLZX8tBQ0TOldT_P_8oiFp7K7NINc8YEWzI8H61OgYR6ixi8eFABalUYhUsDBRU3wV9Kwx_EcQAyTjTFTt_DnvCzvqCmD-bRKnPPwnbKnvctP4ZUwSEk-3UdEnqGvruLZFZK7B4ka6gpvLo9W3A2Rx6EkJHT4G2qn_ATlaEqQfxL_QLzpqEXi6OTKwQNs21ioLSf7ns_S8MJ5M3Wiwo_SLmxc7FMEK7rFiI";
+
+      const EYES = [
+        { cx: 0.391, cy: 0.483, rx: 0.036, ry: 0.021, tilt: 0.14 },
+        { cx: 0.609, cy: 0.483, rx: 0.036, ry: 0.021, tilt: -0.14 }
+      ];
+
+      function getBlinkAmount(norm) {
+        const start = 0.24;
+        const end = 0.40;
+        if (norm < start || norm > end) return 0;
+        const p = (norm - start) / (end - start);
+        const shaped = p < 0.42 ? p / 0.42 : 1 - (p - 0.42) / 0.58;
+        return Math.sin(shaped * Math.PI * 0.5) ** 2;
+      }
+
+      function getSharkState(norm) {
+        if (norm >= 0.40 && norm <= 0.96) {
+          const p = (norm - 0.40) / 0.56;
+          const fadeIn = Math.min(1, p / 0.16);
+          const fadeOut = Math.min(1, (1 - p) / 0.16);
+          return { alpha: fadeIn * fadeOut * 0.85, progress: p };
+        }
+        return { alpha: 0, progress: 0 };
+      }
+
+      function drawSharkSilhouette(x, y, scale, swimPhase) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(scale * S, scale * S);
+        const tailWag = Math.sin(swimPhase * Math.PI * 6) * 1.6;
+        ctx.fillStyle = "rgba(4, 18, 28, 0.92)";
+        ctx.beginPath();
+        ctx.moveTo(14, 0);
+        ctx.quadraticCurveTo(6, -3.5, 1, -3.2);
+        ctx.lineTo(-2.5, -10.5);
+        ctx.quadraticCurveTo(-4, -5.5, -5.5, -2.5);
+        ctx.lineTo(-12, -1.5 + tailWag * 0.4);
+        ctx.lineTo(-17, -6.5 + tailWag);
+        ctx.lineTo(-14.5, 0 + tailWag * 0.7);
+        ctx.lineTo(-17, 5.5 + tailWag);
+        ctx.lineTo(-12, 1.8 + tailWag * 0.4);
+        ctx.quadraticCurveTo(-5, 3.2, -1, 3.0);
+        ctx.lineTo(-4.5, 7.2);
+        ctx.lineTo(2, 2.8);
+        ctx.quadraticCurveTo(8, 2.5, 14, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawEyeEffects(eye, blink, eyePulse, sharkState, norm) {
+        const ex = eye.cx * W;
+        const ey = eye.cy * H;
+        const rx = eye.rx * W;
+        const ry = eye.ry * H;
+        const openFactor = 1 - blink;
+
+        if (openFactor > 0.05) {
+          ctx.save();
+          ctx.globalCompositeOperation = "screen";
+          const glowAlpha = (0.18 + 0.18 * eyePulse) * openFactor;
+          const grad = ctx.createRadialGradient(ex, ey, 1, ex, ey, rx * 1.55);
+          grad.addColorStop(0, `rgba(255, 240, 90, ${glowAlpha})`);
+          grad.addColorStop(0.5, `rgba(190, 255, 80, ${glowAlpha * 0.55})`);
+          grad.addColorStop(1, "rgba(0, 255, 200, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.ellipse(ex, ey, rx * 1.55, ry * 1.8, eye.tilt, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        if (sharkState.alpha > 0.01 && openFactor > 0.25) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.ellipse(ex, ey, rx * 0.72, ry * 0.85 * openFactor, eye.tilt, 0, Math.PI * 2);
+          ctx.clip();
+          const swimX = ex - rx * 0.55 + sharkState.progress * (rx * 1.1);
+          const swimY = ey + Math.sin(sharkState.progress * Math.PI * 2) * (1.5 * S);
+          ctx.globalAlpha = sharkState.alpha * openFactor;
+          drawSharkSilhouette(swimX, swimY, 0.72, norm);
+          ctx.restore();
+        }
+
+        if (blink > 0.01) {
+          ctx.save();
+          ctx.translate(ex, ey);
+          ctx.rotate(eye.tilt);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rx * 1.18, ry * 1.25, 0, 0, Math.PI * 2);
+          ctx.clip();
+          const lidY = -ry * 1.25 + blink * (ry * 2.5);
+          const lidGrad = ctx.createLinearGradient(0, -ry * 1.3, 0, lidY);
+          lidGrad.addColorStop(0, "#050E1E");
+          lidGrad.addColorStop(0.85, "#0B1D3B");
+          lidGrad.addColorStop(1, "#18476E");
+          ctx.fillStyle = lidGrad;
+          ctx.fillRect(-rx * 1.3, -ry * 1.4, rx * 2.6, lidY + ry * 1.4);
+          ctx.strokeStyle = `rgba(50, 214, 255, ${0.45 * blink})`;
+          ctx.lineWidth = Math.max(0.8, 1.4 * S);
+          ctx.beginPath();
+          ctx.moveTo(-rx * 1.1, lidY);
+          ctx.quadraticCurveTo(0, lidY + 2.5 * S * blink, rx * 1.1, lidY);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      function render(ts) {
+        const norm = (ts % LOOP_MS) / LOOP_MS;
+        const phase = norm * Math.PI * 2;
+        ctx.fillStyle = "#030b14";
+        ctx.fillRect(0, 0, W, H);
+
+        if (img.complete && img.naturalWidth > 0) {
+          const breathScale = 1.04 + 0.01 * Math.sin(phase);
+          const headX = Math.sin(phase) * (1.4 * S);
+          const headY = Math.cos(phase) * (2.0 * S) - (1.0 * S);
+          const headRot = Math.sin(phase) * 0.0065;
+          const blink = getBlinkAmount(norm);
+          const eyePulse = 0.5 + 0.5 * Math.sin(phase * 2);
+          const sharkState = getSharkState(norm);
+
+          ctx.save();
+          ctx.translate(W / 2 + headX, H / 2 + headY);
+          ctx.rotate(headRot);
+          ctx.scale(breathScale, breathScale);
+          ctx.translate(-W / 2, -H / 2);
+          ctx.drawImage(img, 0, 0, W, H);
+          EYES.forEach((eye) => drawEyeEffects(eye, blink, eyePulse, sharkState, norm));
+          ctx.restore();
+        }
+        requestAnimationFrame(render);
+      }
+      requestAnimationFrame(render);
+    })();
+
+    (function () {
+      const c = document.getElementById("bg-blue-lights");
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      const LOOP_MS = 6000;
+
+      function resize() {
+        c.width = window.innerWidth || 1280;
+        c.height = window.innerHeight || 1024;
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      // Map normalized [0..1] square background coordinates to object-cover viewport
+      function mapPt(nx, ny, W, H) {
+        const size = Math.max(W, H);
+        const ox = (W - size) * 0.5;
+        const oy = (H - size) * 0.5;
+        return { x: ox + nx * size, y: oy + ny * size };
+      }
+
+      // Inner hexagon network path (matches central shield hex in background)
+      const innerHex = [];
+      for (let i = 0; i < 6; i++) {
+        const a = -Math.PI / 2 + (i * Math.PI) / 3;
+        innerHex.push({ x: 0.5 + 0.155 * Math.cos(a), y: 0.5 + 0.155 * Math.sin(a) });
+      }
+
+      // Outer octagon/hexagon circuit ring & radial nodes
+      const ringNodes = [];
+      const outerNodes = [];
+      for (let i = 0; i < 8; i++) {
+        const a = -Math.PI / 2 + (i * Math.PI) / 4;
+        const rMid = i % 2 === 0 ? 0.205 : 0.295;
+        const rOut = i % 2 === 0 ? 0.345 : 0.435;
+        ringNodes.push({ x: 0.5 + rMid * Math.cos(a), y: 0.5 + rMid * Math.sin(a), phase: i / 8 });
+        outerNodes.push({ x: 0.5 + rOut * Math.cos(a), y: 0.5 + rOut * Math.sin(a), phase: ((i + 4) % 8) / 8 });
+      }
+
+      // Circuit paths for slow-moving neon cyan light trails
+      const circuitPaths = [
+        // 1. Inner hexagon loop
+        [...innerHex, innerHex[0]],
+        // 2. Mid-ring network loop
+        [...ringNodes, ringNodes[0]],
+        // 3. Outer circuit perimeter loop
+        [...outerNodes, outerNodes[0]],
+        // 4. Radial circuit spokes (cardinal + diagonal)
+        [innerHex[0], ringNodes[0], outerNodes[0]],
+        [innerHex[3], ringNodes[4], outerNodes[4]],
+        [{ x: 0.5 + 0.155, y: 0.5 }, ringNodes[2], outerNodes[2]],
+        [{ x: 0.5 - 0.155, y: 0.5 }, ringNodes[6], outerNodes[6]],
+        [innerHex[1], ringNodes[1], outerNodes[1]],
+        [innerHex[2], ringNodes[3], outerNodes[3]],
+        [innerHex[4], ringNodes[5], outerNodes[5]],
+        [innerHex[5], ringNodes[7], outerNodes[7]]
+      ];
+
+      function samplePath(pts, t, W, H) {
+        const segs = pts.length - 1;
+        const scaled = ((t % 1) + 1) % 1 * segs;
+        const idx = Math.min(segs - 1, Math.floor(scaled));
+        const local = scaled - idx;
+        const p0 = mapPt(pts[idx].x, pts[idx].y, W, H);
+        const p1 = mapPt(pts[idx + 1].x, pts[idx + 1].y, W, H);
+        return {
+          x: p0.x + (p1.x - p0.x) * local,
+          y: p0.y + (p1.y - p0.y) * local
+        };
+      }
+
+      function drawLightTrail(pts, headT, tailLen, alphaScale, width, W, H) {
+        const steps = 18;
+        ctx.save();
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.globalCompositeOperation = "screen";
+
+        for (let s = 0; s < steps; s++) {
+          const f0 = s / steps;
+          const f1 = (s + 1) / steps;
+          const t0 = headT - (1 - f0) * tailLen;
+          const t1 = headT - (1 - f1) * tailLen;
+          const a = mapPtAndClamp(pts, t0, W, H);
+          const b = mapPtAndClamp(pts, t1, W, H);
+          const fade = Math.pow(f1, 1.8) * alphaScale;
+
+          ctx.strokeStyle = `rgba(50, 214, 255, ${fade})`;
+          ctx.lineWidth = width * (0.4 + 0.6 * f1);
+          ctx.shadowColor = "#32D6FF";
+          ctx.shadowBlur = 12 * f1;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+
+        // Bright cyan head orb
+        const head = mapPtAndClamp(pts, headT, W, H);
+        const g = ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, 14);
+        g.addColorStop(0, `rgba(210, 248, 255, ${0.72 * alphaScale})`);
+        g.addColorStop(0.4, `rgba(50, 214, 255, ${0.42 * alphaScale})`);
+        g.addColorStop(1, "rgba(50, 214, 255, 0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(head.x, head.y, 14, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function mapPtAndClamp(pts, t, W, H) {
+        const isClosed = pts[0] === pts[pts.length - 1];
+        const tt = isClosed ? ((t % 1) + 1) % 1 : Math.max(0, Math.min(1, t));
+        return samplePath(pts, tt, W, H);
+      }
+
+      function drawNodePulse(nx, ny, pulseVal, radius, W, H) {
+        const p = mapPt(nx, ny, W, H);
+        const alpha = 0.08 + 0.44 * pulseVal;
+        const r = radius * (0.85 + 0.45 * pulseVal);
+        ctx.save();
+        ctx.globalCompositeOperation = "screen";
+        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+        grad.addColorStop(0, `rgba(195, 245, 255, ${alpha})`);
+        grad.addColorStop(0.4, `rgba(50, 214, 255, ${alpha * 0.65})`);
+        grad.addColorStop(1, "rgba(10, 110, 220, 0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function renderBg(ts) {
+        const W = c.width;
+        const H = c.height;
+        const norm = (ts % LOOP_MS) / LOOP_MS;
+        const phase = norm * Math.PI * 2;
+
+        ctx.clearRect(0, 0, W, H);
+
+        // 1. Slow-moving neon cyan trails around inner hex, mid ring, and outer perimeter
+        drawLightTrail(circuitPaths[0], norm, 0.22, 0.55, 2.4, W, H);
+        drawLightTrail(circuitPaths[0], (norm + 0.5) % 1, 0.22, 0.50, 2.2, W, H);
+
+        drawLightTrail(circuitPaths[1], (1 - norm), 0.18, 0.48, 2.2, W, H);
+        drawLightTrail(circuitPaths[1], (1 - norm + 0.5) % 1, 0.18, 0.42, 2.0, W, H);
+
+        drawLightTrail(circuitPaths[2], norm, 0.16, 0.42, 2.0, W, H);
+        drawLightTrail(circuitPaths[2], (norm + 0.5) % 1, 0.16, 0.38, 1.8, W, H);
+
+        // 2. Node-to-node blue light pulses traveling gently along the 8 radial spokes
+        for (let i = 3; i < circuitPaths.length; i++) {
+          const offset = ((i - 3) / 8);
+          const t = (norm + offset) % 1;
+          // Smoothly brighten in the middle of travel and fade smoothly at endpoints
+          const envelope = Math.sin(t * Math.PI);
+          drawLightTrail(circuitPaths[i], t, 0.24, 0.46 * envelope, 2.0, W, H);
+        }
+
+        // 3. Soft node glows that brighten briefly and fade smoothly
+        ringNodes.forEach((n, idx) => {
+          const p = Math.pow(0.5 + 0.5 * Math.sin(phase - idx * (Math.PI / 4)), 3);
+          drawNodePulse(n.x, n.y, p, 24, W, H);
+        });
+        outerNodes.forEach((n, idx) => {
+          const p = Math.pow(0.5 + 0.5 * Math.sin(phase + Math.PI - idx * (Math.PI / 4)), 3);
+          drawNodePulse(n.x, n.y, p, 20, W, H);
+        });
+
+        requestAnimationFrame(renderBg);
+      }
+
+      requestAnimationFrame(renderBg);
+    })();
+
+    (function () {
+      const canvas = document.getElementById("sidebar-panther");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+      const LOOP_MS = 6000;
+
+      const img = new Image();
+      img.src = "https://lh3.googleusercontent.com/aida/ALJJyrA5OwJ6nCjs9y8bMgSGDD-a-NaosE65ptra6Co5KIeFP5JlZ0NLEO-MK5uAweiiejNAgTqmrFpId8-UQtnMIoEnaf5EwdPc9lWl_gibfLjST2Q4jmrGz8zYwVRrI_ZMzHcJqmDu-EB7ExHbZgK4iNjsFxy7DzoElAej5blNUYRo3Yp0vNK2-Oouv2_fE8Jf_IGWSqhRw9KL_uWziITZRSMfbd0tyNfJfDUZddTGXaTuZd45SuTSUMfMm0w";
+
+      const EYE = { cx: 0.618, cy: 0.342, rx: 0.056, ry: 0.025, tilt: -0.22 };
+      const CIRCUIT_PATHS = [
+        [{ x: 0.38, y: 0.24 }, { x: 0.48, y: 0.26 }, { x: 0.56, y: 0.29 }, { x: 0.61, y: 0.32 }],
+        [{ x: 0.26, y: 0.28 }, { x: 0.36, y: 0.36 }, { x: 0.45, y: 0.41 }, { x: 0.53, y: 0.46 }],
+        [{ x: 0.32, y: 0.45 }, { x: 0.44, y: 0.48 }, { x: 0.58, y: 0.51 }, { x: 0.72, y: 0.53 }],
+        [{ x: 0.42, y: 0.62 }, { x: 0.38, y: 0.72 }, { x: 0.36, y: 0.82 }, { x: 0.40, y: 0.90 }],
+        [{ x: 0.50, y: 0.68 }, { x: 0.48, y: 0.78 }, { x: 0.52, y: 0.88 }]
+      ];
+      const WHISKERS = [
+        { ax: 0.76, ay: 0.535, tx: 0.44, ty: 0.505, amp: 2.8, phaseOffset: 0.0 },
+        { ax: 0.78, ay: 0.555, tx: 0.40, ty: 0.545, amp: 3.4, phaseOffset: 0.7 },
+        { ax: 0.77, ay: 0.575, tx: 0.43, ty: 0.588, amp: 3.0, phaseOffset: 1.4 },
+        { ax: 0.80, ay: 0.592, tx: 0.49, ty: 0.625, amp: 2.6, phaseOffset: 2.1 }
+      ];
+
+      function getBlinkAmount(norm) {
+        const start = 0.18, end = 0.32;
+        if (norm < start || norm > end) return 0;
+        const p = (norm - start) / (end - start);
+        const shaped = p < 0.42 ? p / 0.42 : 1 - (p - 0.42) / 0.58;
+        return Math.sin(shaped * Math.PI * 0.5) ** 2;
+      }
+
+      function getRoarAmount(norm) {
+        const start = 0.38, end = 0.76;
+        if (norm < start || norm > end) return 0;
+        const p = (norm - start) / (end - start);
+        return Math.sin(p * Math.PI) ** 1.6;
+      }
+
+      function samplePath(pts, t) {
+        const segs = pts.length - 1;
+        const scaled = Math.max(0, Math.min(1, t)) * segs;
+        const idx = Math.min(segs - 1, Math.floor(scaled));
+        const local = scaled - idx;
+        return {
+          x: (pts[idx].x + (pts[idx + 1].x - pts[idx].x) * local) * W,
+          y: (pts[idx].y + (pts[idx + 1].y - pts[idx].y) * local) * H
+        };
+      }
+
+      function drawElectricEnergy(norm) {
+        ctx.save();
+        ctx.globalCompositeOperation = "screen";
+        ctx.lineCap = "round";
+        CIRCUIT_PATHS.forEach((pts, idx) => {
+          const tHead = (norm + idx * 0.19) % 1;
+          const tailLen = 0.28, steps = 12;
+          for (let s = 0; s < steps; s++) {
+            const f0 = s / steps, f1 = (s + 1) / steps;
+            const t0 = tHead - (1 - f0) * tailLen, t1 = tHead - (1 - f1) * tailLen;
+            if (t1 < 0 || t0 > 1) continue;
+            const p0 = samplePath(pts, t0), p1 = samplePath(pts, t1);
+            const env = Math.sin(Math.max(0, Math.min(1, tHead)) * Math.PI);
+            const alpha = Math.pow(f1, 1.8) * 0.55 * env;
+            ctx.strokeStyle = idx % 2 === 0 ? `rgba(56, 224, 255, ${alpha})` : `rgba(176, 108, 255, ${alpha})`;
+            ctx.lineWidth = 2.6 * f1;
+            ctx.shadowColor = idx % 2 === 0 ? "#38E0FF" : "#B06CFF";
+            ctx.shadowBlur = 10 * f1;
+            ctx.beginPath();
+            ctx.moveTo(p0.x, p0.y);
+            ctx.lineTo(p1.x, p1.y);
+            ctx.stroke();
+          }
+        });
+        ctx.restore();
+      }
+
+      function drawFurAndWhiskerWind(phase) {
+        ctx.save();
+        ctx.globalCompositeOperation = "screen";
+        WHISKERS.forEach((w) => {
+          const sway = Math.sin(phase * 2 + w.phaseOffset) * w.amp;
+          const ax = w.ax * W, ay = w.ay * H, tx = w.tx * W, ty = w.ty * H + sway;
+          const grad = ctx.createLinearGradient(ax, ay, tx, ty);
+          grad.addColorStop(0, "rgba(180, 238, 255, 0.34)");
+          grad.addColorStop(0.6, "rgba(96, 188, 255, 0.18)");
+          grad.addColorStop(1, "rgba(176, 108, 255, 0)");
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(ax, ay);
+          ctx.quadraticCurveTo((ax + tx) * 0.5, (ay + ty) * 0.5 - 6 + sway * 0.45, tx, ty);
+          ctx.stroke();
+        });
+        ctx.restore();
+      }
+
+      function drawEyeEffects(blink, roar) {
+        const ex = EYE.cx * W, ey = EYE.cy * H, rx = EYE.rx * W, ry = EYE.ry * H;
+        const openFactor = 1 - blink;
+        if (openFactor > 0.05) {
+          ctx.save();
+          ctx.globalCompositeOperation = "screen";
+          const glowAlpha = (0.28 + 0.22 * roar) * openFactor;
+          const grad = ctx.createRadialGradient(ex, ey, 2, ex, ey, rx * 1.9);
+          grad.addColorStop(0, `rgba(190, 252, 255, ${glowAlpha})`);
+          grad.addColorStop(0.45, `rgba(38, 224, 255, ${glowAlpha * 0.65})`);
+          grad.addColorStop(1, "rgba(38, 224, 255, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.ellipse(ex, ey, rx * 1.9, ry * 2.2, EYE.tilt, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        if (blink > 0.01) {
+          ctx.save();
+          ctx.translate(ex, ey);
+          ctx.rotate(EYE.tilt);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rx * 1.25, ry * 1.35, 0, 0, Math.PI * 2);
+          ctx.clip();
+          const lidY = -ry * 1.35 + blink * (ry * 2.7);
+          const lidGrad = ctx.createLinearGradient(0, -ry * 1.4, 0, lidY);
+          lidGrad.addColorStop(0, "#070812");
+          lidGrad.addColorStop(0.82, "#131733");
+          lidGrad.addColorStop(1, "#214678");
+          ctx.fillStyle = lidGrad;
+          ctx.fillRect(-rx * 1.4, -ry * 1.5, rx * 2.8, lidY + ry * 1.5);
+          ctx.strokeStyle = `rgba(56, 224, 255, ${0.5 * blink})`;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(-rx * 1.15, lidY);
+          ctx.quadraticCurveTo(0, lidY + 3 * blink, rx * 1.15, lidY);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      function drawSilentRoarJaw(roar) {
+        if (roar <= 0.01) return;
+        const mouthX = 0.84 * W, mouthY = 0.568 * H, openH = 13 * roar;
+        ctx.save();
+        ctx.fillStyle = `rgba(3, 4, 10, ${0.92 * roar})`;
+        ctx.beginPath();
+        ctx.ellipse(mouthX, mouthY + openH * 0.35, 42, 4 + openH * 0.55, 0.14, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalCompositeOperation = "screen";
+        const breathGrad = ctx.createRadialGradient(mouthX - 6, mouthY + openH * 0.3, 2, mouthX + 10, mouthY + openH * 0.3, 46);
+        breathGrad.addColorStop(0, `rgba(90, 235, 255, ${0.35 * roar})`);
+        breathGrad.addColorStop(0.5, `rgba(165, 95, 255, ${0.22 * roar})`);
+        breathGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = breathGrad;
+        ctx.beginPath();
+        ctx.ellipse(mouthX + 6, mouthY + openH * 0.35, 46, 10 + openH * 0.6, 0.14, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        const sx = Math.floor(0.60 * img.naturalWidth), sy = Math.floor(0.565 * img.naturalHeight);
+        const sw = Math.floor(0.38 * img.naturalWidth), sh = Math.floor(0.145 * img.naturalHeight);
+        const dx = 0.60 * W, dy = 0.565 * H + openH, dw = 0.38 * W, dh = 0.145 * H;
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(dx + dw * 0.52, dy + dh * 0.45, dw * 0.52, dh * 0.52, 0.12, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+        ctx.restore();
+      }
+
+      function drawRoarAuraPulse(roar, phase) {
+        const pulse = (0.08 + 0.04 * Math.sin(phase)) + 0.28 * roar;
+        ctx.save();
+        ctx.globalCompositeOperation = "screen";
+        const cx = 0.58 * W, cy = 0.42 * H;
+        const grad = ctx.createRadialGradient(cx, cy, 24, cx, cy, W * 0.58);
+        grad.addColorStop(0, `rgba(48, 198, 255, ${pulse * 0.55})`);
+        grad.addColorStop(0.45, `rgba(148, 86, 255, ${pulse * 0.42})`);
+        grad.addColorStop(1, "rgba(20, 10, 40, 0)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+        ctx.restore();
+      }
+
+      function renderPanther(ts) {
+        const norm = (ts % LOOP_MS) / LOOP_MS;
+        const phase = norm * Math.PI * 2;
+        ctx.fillStyle = "#020308";
+        ctx.fillRect(0, 0, W, H);
+        if (img.complete && img.naturalWidth > 0) {
+          const blink = getBlinkAmount(norm), roar = getRoarAmount(norm);
+          const breathScale = 1.0 + 0.005 * Math.sin(phase);
+          const breathY = Math.sin(phase) * 1.5;
+          ctx.save();
+          ctx.translate(W * 0.5, H * 0.5 + breathY);
+          ctx.scale(breathScale, breathScale);
+          ctx.translate(-W * 0.5, -H * 0.5);
+          ctx.drawImage(img, 0, 0, W, H);
+          drawSilentRoarJaw(roar);
+          drawElectricEnergy(norm);
+          drawFurAndWhiskerWind(phase);
+          drawEyeEffects(blink, roar);
+          drawRoarAuraPulse(roar, phase);
+          ctx.restore();
+        }
+        requestAnimationFrame(renderPanther);
+      }
+      requestAnimationFrame(renderPanther);
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Panther 6s Loop</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 640px;
+      height: 640px;
+      overflow: hidden;
+      background: #030b14;
+    }
+    canvas {
+      display: block;
+      width: 640px;
+      height: 640px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="panther" width="640" height="640"></canvas>
+
+  <script data-stitch-original-script="825dc50fc5960bd9===../uploads/image-09f3f1.png">
+    (function () {
+      const canvas = document.getElementById("panther");
+      const ctx = canvas.getContext("2d");
+      const W = 640;
+      const H = 640;
+      const LOOP_MS = 6000;
+
+      const img = new Image();
+      img.src = "https://lh3.googleusercontent.com/aida/ALJJyrBOxpG6_jAmB0XKDe_VHKYeTLZX8tBQ0TOldT_P_8oiFp7K7NINc8YEWzI8H61OgYR6ixi8eFABalUYhUsDBRU3wV9Kwx_EcQAyTjTFTt_DnvCzvqCmD-bRKnPPwnbKnvctP4ZUwSEk-3UdEnqGvruLZFZK7B4ka6gpvLo9W3A2Rx6EkJHT4G2qn_ATlaEqQfxL_QLzpqEXi6OTKwQNs21ioLSf7ns_S8MJ5M3Wiwo_SLmxc7FMEK7rFiI";
+
+      // Eye regions in normalized portrait coordinates
+      const EYES = [
+        { cx: 0.391, cy: 0.483, rx: 0.036, ry: 0.021, tilt: 0.14 },
+        { cx: 0.609, cy: 0.483, rx: 0.036, ry: 0.021, tilt: -0.14 }
+      ];
+
+      // Compute smooth blink factor: 0 = open, 1 = closed
+      // One natural blink around t = 0.24..0.40 of the 6s loop
+      function getBlinkAmount(norm) {
+        const start = 0.24;
+        const end = 0.40;
+        if (norm < start || norm > end) return 0;
+        const p = (norm - start) / (end - start);
+        // Smooth bell curve: faster close, slightly slower open
+        const shaped = p < 0.42 ? p / 0.42 : 1 - (p - 0.42) / 0.58;
+        return Math.sin(shaped * Math.PI * 0.5) ** 2;
+      }
+
+      // Compute shark visibility & swim progress after eyes open (t = 0.40..0.96)
+      function getSharkState(norm) {
+        if (norm >= 0.40 && norm <= 0.96) {
+          const p = (norm - 0.40) / 0.56;
+          // Fade in smoothly as eyes open, fade out before loop restarts
+          const fadeIn = Math.min(1, p / 0.16);
+          const fadeOut = Math.min(1, (1 - p) / 0.16);
+          return { alpha: fadeIn * fadeOut * 0.85, progress: p };
+        }
+        return { alpha: 0, progress: 0 };
+      }
+
+      function drawSharkSilhouette(x, y, scale, swimPhase) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(scale, scale);
+
+        const tailWag = Math.sin(swimPhase * Math.PI * 6) * 1.6;
+
+        ctx.fillStyle = "rgba(4, 18, 28, 0.92)";
+        ctx.beginPath();
+        // Nose -> dorsal fin -> tail upper -> tail notch -> tail lower -> belly -> nose
+        ctx.moveTo(14, 0);
+        ctx.quadraticCurveTo(6, -3.5, 1, -3.2);
+        // Sharp dorsal fin
+        ctx.lineTo(-2.5, -10.5);
+        ctx.quadraticCurveTo(-4, -5.5, -5.5, -2.5);
+        // Back to tail
+        ctx.lineTo(-12, -1.5 + tailWag * 0.4);
+        ctx.lineTo(-17, -6.5 + tailWag);
+        ctx.lineTo(-14.5, 0 + tailWag * 0.7);
+        ctx.lineTo(-17, 5.5 + tailWag);
+        ctx.lineTo(-12, 1.8 + tailWag * 0.4);
+        // Belly & pectoral fin
+        ctx.quadraticCurveTo(-5, 3.2, -1, 3.0);
+        ctx.lineTo(-4.5, 7.2);
+        ctx.lineTo(2, 2.8);
+        ctx.quadraticCurveTo(8, 2.5, 14, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function drawEyeEffects(eye, blink, eyePulse, sharkState, norm) {
+        const ex = eye.cx * W;
+        const ey = eye.cy * H;
+        const rx = eye.rx * W;
+        const ry = eye.ry * H;
+        const openFactor = 1 - blink;
+
+        // 1. Softly pulsing yellow-green eye glow when open
+        if (openFactor > 0.05) {
+          ctx.save();
+          ctx.globalCompositeOperation = "screen";
+          const glowAlpha = (0.18 + 0.18 * eyePulse) * openFactor;
+          const grad = ctx.createRadialGradient(ex, ey, 2, ex, ey, rx * 1.55);
+          grad.addColorStop(0, `rgba(255, 240, 90, ${glowAlpha})`);
+          grad.addColorStop(0.5, `rgba(190, 255, 80, ${glowAlpha * 0.55})`);
+          grad.addColorStop(1, "rgba(0, 255, 200, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.ellipse(ex, ey, rx * 1.55, ry * 1.8, eye.tilt, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // 2. Sharp shark silhouette swimming inside the iris reflection
+        if (sharkState.alpha > 0.01 && openFactor > 0.25) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.ellipse(ex, ey, rx * 0.72, ry * 0.85 * openFactor, eye.tilt, 0, Math.PI * 2);
+          ctx.clip();
+
+          // Swim from left to right inside the iris
+          const swimX = ex - rx * 0.55 + sharkState.progress * (rx * 1.1);
+          const swimY = ey + Math.sin(sharkState.progress * Math.PI * 2) * 1.5;
+
+          ctx.globalAlpha = sharkState.alpha * openFactor;
+          drawSharkSilhouette(swimX, swimY, 0.72, norm);
+          ctx.restore();
+        }
+
+        // 3. Natural smooth eyelid blink
+        if (blink > 0.01) {
+          ctx.save();
+          ctx.translate(ex, ey);
+          ctx.rotate(eye.tilt);
+
+          // Clip to eye socket area
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rx * 1.18, ry * 1.25, 0, 0, Math.PI * 2);
+          ctx.clip();
+
+          const lidY = -ry * 1.25 + blink * (ry * 2.5);
+          const lidGrad = ctx.createLinearGradient(0, -ry * 1.3, 0, lidY);
+          lidGrad.addColorStop(0, "#050E1E");
+          lidGrad.addColorStop(0.85, "#0B1D3B");
+          lidGrad.addColorStop(1, "#18476E");
+
+          ctx.fillStyle = lidGrad;
+          ctx.fillRect(-rx * 1.3, -ry * 1.4, rx * 2.6, lidY + ry * 1.4);
+
+          // Subtle cyan-blue lash rim on eyelid edge
+          ctx.strokeStyle = `rgba(50, 214, 255, ${0.45 * blink})`;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(-rx * 1.1, lidY);
+          ctx.quadraticCurveTo(0, lidY + 2.5 * blink, rx * 1.1, lidY);
+          ctx.stroke();
+
+          ctx.restore();
+        }
+      }
+
+      function render(ts) {
+        const norm = (ts % LOOP_MS) / LOOP_MS;
+        const phase = norm * Math.PI * 2;
+
+        ctx.fillStyle = "#030b14";
+        ctx.fillRect(0, 0, W, H);
+
+        if (img.complete && img.naturalWidth > 0) {
+          // Gentle breathing scale & very slight head movement (seamless over 6s)
+          const breathScale = 1.0 + 0.0085 * Math.sin(phase);
+          const headX = Math.sin(phase) * 1.4;
+          const headY = Math.cos(phase) * 2.0 - 1.0;
+          const headRot = Math.sin(phase) * 0.0065; // ~0.37 deg subtle tilt
+
+          const blink = getBlinkAmount(norm);
+          const eyePulse = 0.5 + 0.5 * Math.sin(phase * 2);
+          const sharkState = getSharkState(norm);
+
+          ctx.save();
+          ctx.translate(W / 2 + headX, H / 2 + headY);
+          ctx.rotate(headRot);
+          ctx.scale(breathScale, breathScale);
+          ctx.translate(-W / 2, -H / 2);
+
+          // Draw panther portrait
+          ctx.drawImage(img, 0, 0, W, H);
+
+          // Draw eye glow, swimming shark reflection, and smooth blink
+          EYES.forEach((eye) => drawEyeEffects(eye, blink, eyePulse, sharkState, norm));
+
+          ctx.restore();
+        }
+
+        requestAnimationFrame(render);
+      }
+
+      requestAnimationFrame(render);
+    })();
+  </script>
+
+
+</body></html>
